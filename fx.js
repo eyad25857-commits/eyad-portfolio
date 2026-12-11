@@ -42,7 +42,6 @@
   cards.forEach(card => {
     card.classList.add("lq");
     card.insertAdjacentHTML("beforeend", '<i class="lq-gloss" aria-hidden="true"></i>');
-    card.addEventListener("pointerenter", () => ripple(card));
     if (!fine) return;
     card.addEventListener("pointermove", e => {
       const r = card.getBoundingClientRect();
@@ -50,7 +49,7 @@
       card.classList.add("hov");
       card.style.setProperty("--mx", (px + .5) * 100 + "%");
       card.style.setProperty("--my", (py + .5) * 100 + "%");
-      const ang = Math.hypot(px, py) * 16;
+      const ang = Math.hypot(px, py) * 9;
       if (ang > .2) card.style.rotate = `${(-py).toFixed(3)} ${px.toFixed(3)} 0 ${ang.toFixed(2)}deg`;
     });
     card.addEventListener("pointerleave", () => {

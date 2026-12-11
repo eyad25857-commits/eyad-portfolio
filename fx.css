@@ -180,3 +180,76 @@
   .ms-text small{display:none}
   .ms-arrow{width:40px;height:40px}
 }
+
+/* =========================================================
+   LIQUID GLASS FRAMES
+   frosted, see-through cards with a bright glass rim
+   ========================================================= */
+:root{
+  --glass:linear-gradient(145deg,#ffffffb8 0%,#ffffff59 45%,#ffffff33 100%);
+  --glass-dark:linear-gradient(145deg,#ffffff38 0%,#ffffff14 50%,#ffffff0d 100%);
+  --glass-shadow:inset 0 1px 0 #ffffffe6,inset 0 -1px 0 #ffffff59,inset 0 0 22px #ffffff40,
+                 0 1px 2px #0000001a,0 24px 44px -20px #0000005c;
+}
+/* colour behind the glass so it has something to bend */
+#cases-sec,#work,#stores,#process,#certs{position:relative;isolation:isolate}
+.glow{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.glow i{position:absolute;width:38vmax;aspect-ratio:1;border-radius:50%;filter:blur(70px);opacity:.45}
+.glow i:nth-child(1){background:var(--red);left:-10%;top:8%}
+.glow i:nth-child(2){background:#ff9e2c;right:-8%;top:40%;width:30vmax;opacity:.36}
+.glow i:nth-child(3){background:#6a5cff;left:30%;bottom:-12%;width:28vmax;opacity:.24}
+
+body .polaroid,body .tile,body .notes li,body .case-cover,body .cert{
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);
+  border:0;border-radius:28px;padding:12px;transform:none;
+  box-shadow:var(--glass-shadow)}
+body .polaroid:hover,body .tile:hover,body .notes li:hover,body .case-cover:hover,body .cert:hover{
+  transform:translateY(-8px)!important;box-shadow:var(--glass-shadow),0 40px 60px -26px #00000070!important}
+body .case-cover{padding:12px 12px 50px}
+body .cert{padding:12px 12px 22px}
+body .notes li{padding:22px 20px 26px;border-top:0}
+body .notes li::before{content:"";display:block;width:34px;height:6px;border-radius:9px;background:var(--ink);margin-bottom:14px}
+body .notes li:nth-child(3)::before{background:var(--red)}
+
+/* glass rim: bright edge top-left and bottom-right, like light caught in glass */
+.lq-gloss{opacity:1!important;animation:none!important;mix-blend-mode:normal;border-radius:inherit;
+  background:linear-gradient(180deg,#ffffff70 0%,#ffffff00 22%) no-repeat;
+  -webkit-mask:linear-gradient(#000 0 0);mask:none}
+.lq-gloss::before{inset:0;padding:1.6px;border-radius:inherit;box-shadow:none;
+  background:linear-gradient(135deg,#fff 0%,#ffffff26 32%,#ffffff0d 55%,#ffffffd9 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+
+/* content sits on the glass: rounded insets */
+body .shot,body .tile-shot,body .cert-img,body .case-cover img{border-radius:18px;overflow:hidden;border:0}
+body .cert-img img{border-radius:18px}
+body .shot .live{border-radius:999px;left:12px;top:12px;background:#111111cc;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+body .cap{padding:0 8px 4px}
+body .visit,body .go{border-radius:999px;transform:none}
+body .case-cover::after{border-radius:999px;right:16px;bottom:14px}
+body .case-no{left:18px;bottom:12px}
+.tape,.pin,.tile::before{display:none!important}
+.stamp-ok{border-radius:10px}
+
+/* tiles: name-only tiles get a tinted glass of their brand colour */
+body .tile{border-radius:24px;padding:14px}
+body .tile.has-shot{padding:10px;background:var(--glass);color:#111}
+body .tile:not(.has-shot){background:linear-gradient(145deg,color-mix(in srgb,var(--bg) 85%,#fff) 0%,color-mix(in srgb,var(--bg) 45%,transparent) 100%)}
+body .tile .bar{border-radius:999px}
+body .tile-foot{padding:12px 6px 4px}
+
+/* filters + show-all become glass pills */
+body .filters button{border-radius:999px;border:0;background:var(--glass);box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+body .filters button.on{background:#111;color:#fff}
+
+/* stat stickers on the black band: dark glass that blurs the moving words behind */
+body .stat{border-radius:26px;background:var(--glass-dark);color:#fff;
+  -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
+  box-shadow:inset 0 1px 0 #ffffff80,inset 0 0 0 1.5px #ffffff2e,inset 0 0 24px #ffffff14,0 24px 40px -18px #000c}
+body .stat b{color:var(--red)}
+body .stat:nth-child(2){background:var(--glass-dark);color:#fff;box-shadow:inset 0 1px 0 #ffffff80,inset 0 0 0 1.5px #ffffff2e,inset 0 0 24px #ffffff14,0 24px 40px -18px #000c}
+@media (prefers-reduced-transparency:reduce){
+  body .polaroid,body .tile.has-shot,body .notes li,body .case-cover,body .cert{background:#fffffff2}
+}
