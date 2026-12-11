@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Caveat:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=14">
-<link rel="stylesheet" href="fx.css?v=14">
+<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="fx.css?v=17">
 </head>
 <body>
 <a class="skip" href="#cases-sec">Skip to work</a>
@@ -20,11 +20,13 @@
 <!-- ============ PAPER 1: COVER + HELLO ============ -->
 <header class="topbar">
   <a href="#top" class="logo" id="top">EM.</a>
-  <nav aria-label="Main">
+  <button class="menu-btn" aria-expanded="false" aria-controls="mainNav"><span class="mb-lines" aria-hidden="true"></span>Menu</button>
+  <nav aria-label="Main" id="mainNav">
     <a href="#cases-sec">Case studies</a><a href="#work">Stores</a><a href="#certs">Certificates</a><a href="#contact">Contact</a>
   </nav>
   <a class="stamp" href="assets/Eyad-Mohamed-Hassan-CV.pdf" download>CV ↓</a>
 </header>
+<main id="main">
 <div class="paper">
 
   <section class="cover">
@@ -83,12 +85,12 @@
     <div class="hello-side">
       <h3 class="display sm">SKILLS</h3>
       <ul class="apps">
-        <li style="--b:#1e1e1e;--f:#a259ff" title="Figma">Fi</li>
-        <li style="--b:#0b2b1a;--f:#95bf47" title="Shopify">Sh</li>
-        <li style="--b:#0b1a2b;--f:#61dafb" title="React">Re</li>
-        <li style="--b:#2b1d00;--f:#ffd02f" title="Miro">Mi</li>
-        <li style="--b:#1a1030;--f:#ff7ad9" title="Liquid">Lq</li>
-        <li style="--b:#111;--f:#fff" title="Expo / React Native">Ex</li>
+        <li style="--b:#1e1e1e;--f:#a259ff"><span aria-hidden="true">Fi</span><small>Figma</small></li>
+        <li style="--b:#0b2b1a;--f:#95bf47"><span aria-hidden="true">Sh</span><small>Shopify</small></li>
+        <li style="--b:#0b1a2b;--f:#61dafb"><span aria-hidden="true">Re</span><small>React</small></li>
+        <li style="--b:#2b1d00;--f:#ffd02f"><span aria-hidden="true">Mi</span><small>Miro</small></li>
+        <li style="--b:#1a1030;--f:#ff7ad9"><span aria-hidden="true">Lq</span><small>Liquid</small></li>
+        <li style="--b:#111;--f:#fff"><span aria-hidden="true">Ex</span><small>React Native</small></li>
       </ul>
       <h3 class="display sm">EXPERIENCE</h3>
       <ul class="xp">
@@ -157,12 +159,12 @@
     <h2 class="display center">30+ STORES</h2>
     <p class="note center"><span id="liveCount">20</span> are live — click a card to open the real store</p>
     <div class="filters" role="group" aria-label="Filter stores">
-      <button class="on" data-f="all">ALL</button>
-      <button data-f="beauty">BEAUTY</button>
-      <button data-f="kids">KIDS</button>
-      <button data-f="tech">TECH</button>
-      <button data-f="fashion">FASHION</button>
-      <button data-f="general">MARKETPLACE</button>
+      <button class="on" data-f="all" aria-pressed="true">ALL</button>
+      <button data-f="beauty" aria-pressed="false">BEAUTY</button>
+      <button data-f="kids" aria-pressed="false">KIDS</button>
+      <button data-f="tech" aria-pressed="false">TECH</button>
+      <button data-f="fashion" aria-pressed="false">FASHION</button>
+      <button data-f="general" aria-pressed="false">MARKETPLACE</button>
     </div>
     <div class="wall" id="wall"></div>
     <div class="more-wrap">
@@ -227,6 +229,8 @@
 </div>
 
 <!-- ============ CONTACT ============ -->
+</main>
+
 <section class="contact torn" id="contact">
   <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
   <p class="note light">got a store, an app or an idea?</p>
@@ -238,7 +242,7 @@
     <span class="wa-arrow" aria-hidden="true">↗</span>
   </a>
 
-  <a class="mail" href="mailto:Eyad25857@gmail.com">Eyad25857@gmail.com ↗</a>
+  <a class="mail" href="mailto:eyad25857@gmail.com">eyad25857@gmail.com ↗</a>
   <div class="links">
     <a href="https://linkedin.com/in/eyad-mohamed-ui-ux" target="_blank" rel="noopener">LINKEDIN</a>
     <a href="https://behance.net/eyadmohamed2410" target="_blank" rel="noopener">BEHANCE</a>
@@ -266,12 +270,12 @@
 
 <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Case study">
   <div class="v-bar"><p class="v-title"></p><a class="v-behance" href="#" target="_blank" rel="noopener">Behance ↗</a><button class="v-close" aria-label="Close case study">✕ CLOSE</button></div>
-  <div class="v-body"></div>
+  <div class="v-body" tabindex="0" aria-label="Slides"></div>
 </div>
 
-<script src="cases.js?v=14"></script>
-<script src="certs.js?v=14"></script>
-<script src="main.js?v=14"></script>
-<script src="fx.js?v=14"></script>
+<script src="cases.js?v=17"></script>
+<script src="certs.js?v=17"></script>
+<script src="main.js?v=17"></script>
+<script src="fx.js?v=17"></script>
 </body>
 </html>

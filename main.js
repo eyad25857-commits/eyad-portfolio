@@ -38,7 +38,10 @@ const STORES = [
 const wall = document.getElementById("wall");
 const rot = i => ((i * 37) % 7 - 3) * 0.8 + "deg";
 const host = u => u.replace(/^https?:\/\//, "").replace(/\/$/, "");
-const ORDER = [...STORES].sort((a, b) => !!b[8] - !!a[8]);
+const FEATURED = new Set([...document.querySelectorAll(".polaroid h3")].map(h => h.textContent.trim().toLowerCase()));
+const isFeatured = n => [...FEATURED].some(f => n.toLowerCase().startsWith(f) || f.startsWith(n.toLowerCase()));
+const rank = s => (s[8] ? 0 : 2) + (isFeatured(s[0]) ? 1 : 0);
+const ORDER = [...STORES].sort((a, b) => rank(a) - rank(b));
 const SHOWN = 6;
 wall.innerHTML = ORDER.map(([n, cat, kind, bg, fg, btn, alt, url, shot], i) => {
   const style = `--bg:${bg};--fg:${fg};--btn:${btn};--r:${rot(i)}`;
@@ -51,14 +54,16 @@ wall.innerHTML = ORDER.map(([n, cat, kind, bg, fg, btn, alt, url, shot], i) => {
   const cls = `tile reveal${shot ? " has-shot" : ""}${i >= SHOWN ? " more" : ""}`;
   return url && url !== "soon"
     ? `<a class="${cls}" data-cat="${cat}" style="${style}" href="${url}" target="_blank" rel="noopener" aria-label="${n} — ${kind}, opens ${host(url)}">${inner}</a>`
-    : `<div class="${cls}" data-cat="${cat}" style="${style}" tabindex="0" aria-label="${n} — ${kind}">${inner}</div>`;
+    : `<div class="${cls}" data-cat="${cat}" style="${style}" role="group" aria-label="${n} — ${kind}">${inner}</div>`;
 }).join("");
 
 const live = STORES.filter(s => s[7] && s[7] !== "soon").length;
 const lc = document.getElementById("liveCount"); if (lc) lc.textContent = live;
 
 document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
-  document.querySelectorAll(".filters button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll(".filters button").forEach(x => {
+    x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b);
+  });
   const f = b.dataset.f;
   if (f !== "all") setWall(true);
   wall.querySelectorAll(".tile").forEach(t => t.classList.toggle("hide", f !== "all" && t.dataset.cat !== f));
@@ -110,3 +115,15 @@ document.querySelectorAll(".reveal, .polaroid, .notes li").forEach((el, i) => {
 });
 
 document.getElementById("yr").textContent = new Date().getFullYear();
+
+// phone / tablet menu
+(() => {
+  const bar = document.querySelector(".topbar"), btn = bar.querySelector(".menu-btn");
+  const set = open => { bar.classList.toggle("open", open); btn.setAttribute("aria-expanded", open); };
+  btn.addEventListener("click", () => set(!bar.classList.contains("open")));
+  bar.querySelectorAll("nav a").forEach(a => a.addEventListener("click", () => set(false)));
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && bar.classList.contains("open")) { set(false); btn.focus(); }
+  });
+  document.addEventListener("click", e => { if (!bar.contains(e.target)) set(false); });
+})();

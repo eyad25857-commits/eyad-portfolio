@@ -338,3 +338,37 @@ a.tile:hover .go{transform:rotate(-3deg) scale(1.06)}
 @media (max-width:900px){.cert-wall{grid-template-columns:1fr 1fr}.cert.tall{grid-row:span 2}}
 @media (max-width:600px){.cert-wall{grid-template-columns:1fr}.cert.tall{grid-row:auto}}
 .band{overflow-x:clip}
+
+/* ---------- UX audit fixes ---------- */
+/* menu button for phones and tablets (the nav is hidden there) */
+.menu-btn{display:none}
+@media (max-width:1050px){
+  .topbar{flex-wrap:wrap}
+  .menu-btn{display:inline-flex;align-items:center;gap:10px;margin-left:auto;margin-right:12px;padding:10px 14px;min-height:44px;
+    border:2px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--wide);font-variation-settings:"wdth" 110;
+    font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;border-radius:999px}
+  .mb-lines{position:relative;width:16px;height:2px;background:currentColor;transition:background .2s}
+  .mb-lines::before,.mb-lines::after{content:"";position:absolute;left:0;width:16px;height:2px;background:currentColor;transition:transform .25s}
+  .mb-lines::before{top:-5px}.mb-lines::after{top:5px}
+  .menu-btn[aria-expanded="true"] .mb-lines{background:transparent}
+  .menu-btn[aria-expanded="true"] .mb-lines::before{transform:translateY(5px) rotate(45deg)}
+  .menu-btn[aria-expanded="true"] .mb-lines::after{transform:translateY(-5px) rotate(-45deg)}
+  .topbar nav{flex-basis:100%;flex-direction:column;gap:0;padding:6px 0 4px;order:5}
+  .topbar.open nav{display:flex}
+  .topbar nav a{padding:14px 2px;border-top:1px solid #0000001f;font-size:15px}
+}
+/* skills: visible names, not only on hover */
+.apps{grid-template-columns:repeat(3,auto);justify-content:start;row-gap:18px;column-gap:26px}
+.apps li{flex-direction:column;position:relative;margin-bottom:18px}
+.apps li small{position:absolute;top:100%;left:50%;translate:-50% 6px;white-space:nowrap;font-family:var(--body);
+  font-variation-settings:normal;font-weight:600;font-size:12px;color:var(--ink)}
+/* certificate stamps sit above the image */
+.stamp-ok{z-index:3;background:#fff}
+/* stat labels readable on phones */
+@media (max-width:640px){.cut-fallback .stat span{font-size:10.5px}}
+/* stores without a public link are not clickable — don't pretend they are */
+div.tile{cursor:default}
+/* big contact headline breaks evenly */
+.contact .huge{text-wrap:balance}
+/* anchored sections land below the sticky top bar */
+html{scroll-padding-top:76px}

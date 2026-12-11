@@ -67,11 +67,13 @@ const viewer = document.getElementById("viewer");
 const vBody = viewer.querySelector(".v-body");
 const vTitle = viewer.querySelector(".v-title");
 const vLink = viewer.querySelector(".v-behance");
-let lastFocus = null;
+
 
 function openCase(i, at) {
   const c = CASES[i];
-  lastFocus = document.activeElement;
+  viewer.returnTo = document.activeElement;
+  viewer.setAttribute("aria-label", "Case study");
+  viewer.querySelector(".v-close").setAttribute("aria-label", "Close case study");
   vTitle.textContent = `${c.title} — ${c.kicker}`;
   vLink.href = c.behance;
   vBody.innerHTML = Array.from({ length: c.n }, (_, k) =>
@@ -93,7 +95,7 @@ function closeCase() {
   viewer.hidden = true;
   document.body.style.overflow = "";
   vBody.innerHTML = "";
-  if (lastFocus) lastFocus.focus();
+  if (viewer.returnTo) viewer.returnTo.focus({ preventScroll: true });
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-open]");
@@ -101,4 +103,13 @@ document.addEventListener("click", e => {
 });
 viewer.querySelector(".v-close").addEventListener("click", closeCase);
 viewer.addEventListener("click", e => { if (e.target === viewer) closeCase(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !viewer.hidden) closeCase(); });
+document.addEventListener("keydown", e => {
+  if (viewer.hidden) return;
+  if (e.key === "Escape") closeCase();
+  if (e.key === "Tab") {           // keep keyboard focus inside the open viewer
+    const f = [...viewer.querySelectorAll("a[href], button, [tabindex='0']")];
+    const i = f.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+  }
+});
