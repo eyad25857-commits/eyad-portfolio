@@ -14,14 +14,14 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#work">Skip to work</a>
+<a class="skip" href="#cases-sec">Skip to work</a>
 
 <!-- ============ PAPER 1: COVER + HELLO ============ -->
 <div class="paper">
   <header class="topbar">
     <a href="#top" class="logo" id="top">EM.</a>
     <nav aria-label="Main">
-      <a href="#work">Work</a><a href="#stores">Stores</a><a href="#process">Process</a><a href="#contact">Contact</a>
+      <a href="#cases-sec">Case studies</a><a href="#work">Stores</a><a href="#screens-sec">Screens</a><a href="#process">Process</a><a href="#contact">Contact</a>
     </nav>
     <a class="stamp" href="assets/Eyad-Mohamed-Hassan-CV.pdf" download>CV ↓</a>
   </header>
@@ -107,8 +107,20 @@
 
 <!-- ============ PAPER 2: WORK ============ -->
 <div class="paper">
+  <section class="cases-sec" id="cases-sec">
+    <h2 class="display center">CASE STUDIES</h2>
+    <p class="note center">UI/UX from research to final screens — tap any slide to read the full study</p>
+    <div class="cases" id="cases"></div>
+  </section>
+
+  <section class="screens-sec" id="screens-sec">
+    <h2 class="display center">UI SCREENS</h2>
+    <p class="note center">a few of my favourite frames ↓</p>
+    <div class="screens" id="screens"></div>
+  </section>
+
   <section class="work" id="work">
-    <h2 class="display center">THE WORK</h2>
+    <h2 class="display center">LIVE STORES</h2>
     <p class="note center">real stores, live right now — click to visit ↓</p>
 
     <div class="polaroids">
@@ -189,6 +201,12 @@
   <footer><span>© <span id="yr">2026</span> Eyad Mohamed Hassan</span><span>Cairo, Egypt</span><a href="#top">Back to top ↑</a></footer>
 </section>
 
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Case study">
+  <div class="v-bar"><p class="v-title"></p><a class="v-behance" href="#" target="_blank" rel="noopener">Behance ↗</a><button class="v-close" aria-label="Close case study">✕ CLOSE</button></div>
+  <div class="v-body"></div>
+</div>
+
+<script src="cases.js"></script>
 <script src="main.js"></script>
 </body>
 </html>
