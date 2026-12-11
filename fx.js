@@ -124,26 +124,73 @@
   };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
-  // ---- liquid cursor ----
+  // ---- liquid cursor + scroll drip ----
   if (!fine) return;
   const cur = document.createElement("div");
   cur.className = "blob-cur"; cur.setAttribute("aria-hidden", "true");
-  document.body.appendChild(cur);
-  let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y, moving = 0;
+  const ring = document.createElement("div");
+  ring.className = "cur-ring"; ring.setAttribute("aria-hidden", "true");
+  ring.innerHTML = `<svg viewBox="0 0 120 120"><defs><path id="curPath" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+    <text><textPath href="#curPath" textLength="272" lengthAdjust="spacingAndGlyphs">SCROLL ✸ KEEP GOING ✸ SCROLL ✸ KEEP GOING ✸</textPath></text></svg><b class="cur-pct">0%</b>`;
+  const N = 7, drops = Array.from({ length: N }, (_, i) => {
+    const d = document.createElement("i");
+    d.className = "cur-drop"; d.setAttribute("aria-hidden", "true");
+    d.style.setProperty("--s", (1 - i / N).toFixed(2));
+    return d;
+  });
+  document.body.append(...drops, ring, cur);
+  const pct = ring.querySelector(".cur-pct");
+  const pts = drops.map(() => ({ x: innerWidth / 2, y: innerHeight / 2 }));
+  let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y, running = 0;
+  let sy = scrollY, sv = 0, spin = 0, ringOn = 0;
+  const kick = () => { if (!running) { running = 1; requestAnimationFrame(loop); } };
   addEventListener("pointermove", e => {
     x = e.clientX; y = e.clientY; cur.classList.add("on");
     const hot = e.target.closest("a, button, .lq, [data-cert], .filters button");
     cur.classList.toggle("big", !!hot);
-    if (!moving) { moving = 1; requestAnimationFrame(loop); }
+    kick();
   });
+  addEventListener("scroll", kick, { passive: true });
   document.addEventListener("pointerleave", () => cur.classList.remove("on"));
   addEventListener("pointerdown", () => cur.classList.add("press"));
   addEventListener("pointerup", () => cur.classList.remove("press"));
   function loop() {
+    // scroll speed, smoothed
+    const raw = scrollY - sy; sy = scrollY;
+    sv += (raw - sv) * .25;
+    const sp = Math.min(Math.abs(sv) / 18, 1);           // 0..1
+    spin += sv * .6;
+
+    // main blob: follows mouse, stretches like a drop in the scroll direction
     const dx = x - cx, dy = y - cy;
     cx += dx * .2; cy += dy * .2;
-    const v = Math.min(Math.hypot(dx, dy) / 60, .6), a = Math.atan2(dy, dx) * 180 / Math.PI;
-    cur.style.transform = `translate(${cx}px,${cy}px) rotate(${a}deg) scale(${1 + v},${1 - v * .6})`;
-    if (Math.abs(dx) + Math.abs(dy) > .3) requestAnimationFrame(loop); else moving = 0;
+    const mv = Math.min(Math.hypot(dx, dy) / 60, .6);
+    let a, sx, syy;
+    if (sp > mv) { a = sv > 0 ? 90 : -90; sx = 1 + sp * 1.1; syy = 1 - sp * .45; }
+    else { a = Math.atan2(dy, dx) * 180 / Math.PI; sx = 1 + mv; syy = 1 - mv * .6; }
+    cur.style.transform = `translate(${cx}px,${cy}px) rotate(${a}deg) scale(${sx},${syy})`;
+
+    // droplets: each chases the one before, falling behind against the scroll
+    let px = cx, py = cy;
+    pts.forEach((p, i) => {
+      const k = .34 - i * .03;
+      p.x += (px - p.x) * k;
+      p.y += (py - Math.max(-60, Math.min(60, sv)) * (i + 1) * 1.6 - p.y) * k;
+      drops[i].style.transform = `translate(${p.x}px,${p.y}px) scale(${(1 - i / N) * (.35 + sp * .9)})`;
+      drops[i].style.opacity = Math.min(1, sp * 3).toFixed(2);
+      px = p.x; py = p.y;
+    });
+
+    // spinning text ring shows while scrolling
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (sp > .08 && !ringOn) { ringOn = 1; ring.classList.add("on"); }
+    if (sp < .02 && ringOn) { ringOn = 0; ring.classList.remove("on"); }
+    ring.style.transform = `translate(${cx}px,${cy}px)`;
+    ring.firstElementChild.style.rotate = spin.toFixed(1) + "deg";
+    pct.textContent = Math.round(Math.max(0, Math.min(1, scrollY / max)) * 100) + "%";
+
+    const still = Math.abs(dx) + Math.abs(dy) < .3 && Math.abs(sv) < .05
+      && pts.every(p => Math.abs(p.x - cx) + Math.abs(p.y - cy) < .5);
+    if (still) { running = 0; sv = 0; } else requestAnimationFrame(loop);
   }
 })();
