@@ -38,14 +38,6 @@ const CASES = [
   },
 ];
 
-// Best UI screens across the studies
-const SCREENS = [
-  ["cnc", 14, "CNC · UI design"], ["elezaby", 21, "Elezaby · Light mode"], ["cnc", 17, "CNC · Workouts"],
-  ["foodio", 13, "Foodio · Home"], ["cnc", 12, "CNC · Dark & light"], ["elezaby", 22, "Elezaby · Dark mode"],
-  ["cnc", 19, "CNC · AI coaching"], ["foodio", 16, "Foodio · Smart chat"], ["cnc", 16, "CNC · Home"],
-  ["foodio", 14, "Foodio · Product"], ["elezaby", 9, "Elezaby · Before / after"], ["cnc", 18, "CNC · Nutrition"],
-];
-
 const pad = n => String(n).padStart(2, "0");
 const img = (slug, n, thumb) => `assets/behance/${slug}/${thumb ? "t/" : ""}${pad(n)}.jpg`;
 
@@ -69,12 +61,6 @@ document.getElementById("cases").innerHTML = CASES.map((c, i) => `
       </div>
     </div>
   </article>`).join("");
-
-document.getElementById("screens").innerHTML = SCREENS.map(([slug, n, label], i) => {
-  const ci = CASES.findIndex(c => c.slug === slug);
-  return `<button class="screen reveal" style="--r:${((i * 5) % 5 - 2) * .7}deg" data-open="${ci}" data-at="${n}">
-    <img src="${img(slug, n)}" alt="${label}" loading="lazy"><span>${label}</span></button>`;
-}).join("");
 
 // Viewer: the whole case study, slide after slide, like on Behance
 const viewer = document.getElementById("viewer");

@@ -38,7 +38,9 @@ const STORES = [
 const wall = document.getElementById("wall");
 const rot = i => ((i * 37) % 7 - 3) * 0.8 + "deg";
 const host = u => u.replace(/^https?:\/\//, "").replace(/\/$/, "");
-wall.innerHTML = STORES.map(([n, cat, kind, bg, fg, btn, alt, url, shot], i) => {
+const ORDER = [...STORES].sort((a, b) => !!b[8] - !!a[8]);
+const SHOWN = 6;
+wall.innerHTML = ORDER.map(([n, cat, kind, bg, fg, btn, alt, url, shot], i) => {
   const style = `--bg:${bg};--fg:${fg};--btn:${btn};--r:${rot(i)}`;
   const inner = shot
     ? `<div class="tile-shot"><img src="assets/img/shots/${shot}.jpg" alt="${n} homepage" loading="lazy"></div>
@@ -46,7 +48,7 @@ wall.innerHTML = STORES.map(([n, cat, kind, bg, fg, btn, alt, url, shot], i) => 
     : `<b>${n}</b><div class="bar"></div><span class="kind">${kind}</span>
        ${url && url !== "soon" ? `<span class="go">${host(url)} ↗</span>` : `<span class="soon">${url === "soon" ? "launching soon" : "private build"}</span>`}
        <div class="pal"><i style="--c:${bg}"></i><i style="--c:${alt}"></i><i style="--c:${btn}"></i></div>`;
-  const cls = `tile reveal${shot ? " has-shot" : ""}`;
+  const cls = `tile reveal${shot ? " has-shot" : ""}${i >= SHOWN ? " more" : ""}`;
   return url && url !== "soon"
     ? `<a class="${cls}" data-cat="${cat}" style="${style}" href="${url}" target="_blank" rel="noopener" aria-label="${n} — ${kind}, opens ${host(url)}">${inner}</a>`
     : `<div class="${cls}" data-cat="${cat}" style="${style}" tabindex="0" aria-label="${n} — ${kind}">${inner}</div>`;
@@ -58,8 +60,23 @@ const lc = document.getElementById("liveCount"); if (lc) lc.textContent = live;
 document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
   document.querySelectorAll(".filters button").forEach(x => x.classList.toggle("on", x === b));
   const f = b.dataset.f;
+  if (f !== "all") setWall(true);
   wall.querySelectorAll(".tile").forEach(t => t.classList.toggle("hide", f !== "all" && t.dataset.cat !== f));
 }));
+
+// show 6 stores, then reveal the rest
+const moreBtn = document.getElementById("moreStores");
+wall.classList.add("collapsed");
+function setWall(open) {
+  wall.classList.toggle("collapsed", !open);
+  moreBtn.setAttribute("aria-expanded", open);
+  moreBtn.querySelector(".ms-label").textContent = open ? "Show fewer stores" : `See all ${STORES.length} stores`;
+  if (!open) document.getElementById("stores").scrollIntoView({ behavior: "smooth" });
+}
+moreBtn.querySelector(".ms-count").textContent = "+" + (STORES.length - SHOWN);
+moreBtn.querySelector(".ms-faces").innerHTML = ORDER.slice(SHOWN, SHOWN + 5)
+  .map(([n, , , bg, fg, btn]) => `<i style="--c:${btn};--f:${bg}">${n[0]}</i>`).join("");
+moreBtn.addEventListener("click", () => setWall(wall.classList.contains("collapsed")));
 
 // torn paper edges
 function tornPath(seed) {
